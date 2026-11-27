@@ -5,37 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Blog Tech & Auto</title>
     <style>
+        /* Variáveis de cores - Tema Escuro (Padrão) */
+        :root {
+            --bg-body: #121212;
+            --text-body: #ffffff;
+            --bg-header: rgb(34, 20, 75);
+            --text-header: rgb(199, 176, 176);
+            --border-header: #cf1010;
+            --bg-main: #1a1a2e;
+            --text-main: #e0e0e0;
+            --border-article: #2e2e4d;
+            --bg-btn: #2e2e4d;
+            --bg-btn-hover: #3f3f66;
+            --text-btn: #ffffff;
+        }
+
+        /* Variáveis de cores - Tema Claro */
+        body.modo-claro {
+            --bg-body: #f0f2f5;
+            --text-body: #1c1e21;
+            --bg-header: #ffffff;
+            --text-header: #1c1e21;
+            --border-header: #cf1010;
+            --bg-main: #ffffff;
+            --text-main: #333333;
+            --border-article: #dddddd;
+            --bg-btn: #e4e6eb;
+            --bg-btn-hover: #d8dadf;
+            --text-btn: #1c1e21;
+        }
+
         body {
-            background-color: #121212;
-            color: #ffffff;
+            background-color: var(--bg-body);
+            color: var(--text-body);
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         header {
-            background-color: rgb(34, 20, 75);
-            color: rgb(199, 176, 176);
+            background-color: var(--bg-header);
+            color: var(--text-header);
             text-align: center;
             max-width: 880px;
             margin: 0 auto 20px auto;
-            border: 5px solid #cf1010;
+            border: 5px solid var(--border-header);
             padding: 16px;
             box-sizing: border-box;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         main {
-            background-color: #1a1a2e;
-            color: #e0e0e0;
+            background-color: var(--bg-main);
+            color: var(--text-main);
             max-width: 880px;
             margin: 0 auto;
             padding: 24px;
             border-radius: 8px;
             box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s, color 0.3s;
         }
 
         article {
-            margin-bottom: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-article);
+        }
+
+        article:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
         }
 
         .post-image {
@@ -48,8 +91,23 @@
 
         button {
             cursor: pointer;
-            padding: 6px 12px;
+            padding: 8px 14px;
             margin-right: 8px;
+            border-radius: 6px;
+            border: none;
+            background-color: var(--bg-btn);
+            color: var(--text-btn);
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--bg-btn-hover);
+        }
+
+        #btn-tema {
+            margin-top: 10px;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -58,6 +116,7 @@
     <header>
         <h1>Meu Blog Tech</h1>
         <p>Aqui vou colocar curiosidades e conhecimentos automotivos (carros, motos)</p>
+        <button id="btn-tema">☀️ Modo Claro</button>
     </header>
 
     <main>
@@ -67,55 +126,63 @@
                 <h2>Meu Primeiro Post</h2>
                 <p><strong>Por:</strong> Carlos Cesare</p>
                 <p>Boas-vindas ao meu blog! Aqui vou compartilhar dicas de programação, curiosidades e conhecimentos sobre automóveis.</p>
-                <button>🚗 <span>0</span></button>
-                <p>
-                <button>⭐ <span>0</span></button>
+                <button class="btn-curtir">🚗 <span>0</span></button>
+                <button class="btn-curtir">⭐ <span>0</span></button>
             </div>
         </article>
      
         <article>
-            <img class="post-image" src="carlos.png" alt="Carro esportivo moderno em alta velocidade em uma estrada sinuosa à beira-mar, com iluminação dramática ao pôr do sol e montanhas ao fundo.">
+            <img class="post-image" src="carlos.png2/carlos.png" alt="Carro esportivo moderno em alta velocidade em uma estrada sinuosa à beira-mar, com iluminação dramática ao pôr do sol e montanhas ao fundo.">
             <div>
                 <h2>Meu Segundo Post</h2>
-                <p><strong>Por:</strong> Carlos Cesare
-                </p>Um carro esportivo vai muito além de apenas velocidade em linha reta: ele é projetado desde o zero para entregar precisão nas curvas, leveza e pura conexão com o motorista. 🏎️💨</p>
-                <button>🚗 <span>0</span></button>
-                <p>
-                <button>⭐ <span>0</span></button>
+                <p><strong>Por:</strong> Carlos Cesare</p>
+                <p>Um carro esportivo vai muito além de apenas velocidade em linha reta: ele é projetado desde o zero para entregar precisão nas curvas, leveza e pura conexão com o motorista. 🏎️💨</p>
+                <button class="btn-curtir">🚗 <span>0</span></button>
+                <button class="btn-curtir">⭐ <span>0</span></button>
+            </div>
+        </article>
+
+        <article>
+            <img class="post-image" src="carlos.png3/Gemini_Generated_Image_6xpkd06xpkd06xpk.jpeg" alt="Diagrama técnico detalhado da parte inferior de um carro esportivo, destacando o chassi e os sistemas mecânicos com setas azuis.">
+            <div>
+                <h2>Meu Terceiro Post</h2>
+                <p><strong>Por:</strong> Carlos Cesare</p>
+                <p>Este é um detalhado diagrama técnico da parte inferior de um carro esportivo, destacando com setas azuis o chassi e os principais sistemas mecânicos.</p>
+                <button class="btn-curtir">🚗 <span>0</span></button>
+                <button class="btn-curtir">⭐ <span>0</span></button>
+            </div>
+        </article>
+
+        <article>
+            <img class="post-image" src="carlos.png4/Gemini_Generated_Image_597hz2597hz2597h.jpeg" alt="Engenheiros e mecânicos montando chassis de fibra de carbono e motores em uma oficina de carros esportivos de alta tecnologia.">
+            <div>
+                <h2>Meu Quarto Post</h2>
+                <p><strong>Por:</strong> Carlos Cesare</p>
+                <p>Em uma oficina de carros esportivos de alta tecnologia, engenheiros e mecânicos especializados montam com precisão chassis de fibra de carbono e motores potentes sob luzes brilhantes.</p>
+                <button class="btn-curtir">🚗 <span>0</span></button>
+                <button class="btn-curtir">⭐ <span>0</span></button>
             </div>
         </article>
     </main>
 
-    <article>
-        <img class="post-image" src="carlos.png" alt="Carro esportivo moderno em alta velocidade em uma estrada sinuosa à beira-mar, com iluminação dramática ao pôr do sol e montanhas ao fundo.">
-        <div>
-            <h2>Meu terceiro Post</h2>
-            <p><strong>Por:</strong> Carlos Cesare</p>
-            <p>Boas-vindas ao meu blog! Aqui vou compartilhar dicas de programação, curiosidades e conhecimentos sobre automóveis.</p>
-            <button>🚗 <span>0</span></button>
-            <p>
-            <button>⭐ <span>0</span></button>
-        </div>
-    </article>
-</main>
-    <article>
-        <img class="post-image" src="carlos.png" alt="Carro esportivo moderno em alta velocidade em uma estrada sinuosa à beira-mar, com iluminação dramática ao pôr do sol e montanhas ao fundo.">
-        <div>
-            <h2>Meu quarto Post</h2>
-            <p><strong>Por:</strong> Carlos Cesare</p>
-            <p>Boas-vindas ao meu blog! Aqui vou compartilhar dicas de programação, curiosidades e conhecimentos sobre automóveis.</p>
-            <button>🚗 <span>0</span></button>
-            <p>
-            <button>⭐ <span>0</span></button>
-        </div>
-    </article>
-</main>
     <script>
-        // Seleciona TODOS os botões da página
-        const botoes = document.querySelectorAll("button");
+        // Lógica do Modo Claro / Escuro
+        const btnTema = document.getElementById("btn-tema");
 
-        // Aplica o evento em cada um individualmente
-        botoes.forEach(function(botao) {
+        btnTema.addEventListener("click", function() {
+            document.body.classList.toggle("modo-claro");
+
+            if (document.body.classList.contains("modo-claro")) {
+                btnTema.textContent = "🌙 Modo Escuro";
+            } else {
+                btnTema.textContent = "☀️ Modo Claro";
+            }
+        });
+
+        // Lógica dos botões de curtir (agora usando a classe .btn-curtir)
+        const botoesCurtir = document.querySelectorAll(".btn-curtir");
+
+        botoesCurtir.forEach(function(botao) {
             let curtiu = false;
 
             botao.addEventListener("click", function() {
